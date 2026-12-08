@@ -1,0 +1,111 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 16px 44px;
+  background: rgba(245, 234, 216, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(32, 30, 29, 0.1);
+}
+
+.logo,
+.logo:hover {
+  text-decoration: none;
+  font-size: 20.5px;
+  margin-right: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--terracotta-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.link:hover {
+  color: var(--terracotta);
+}
+
+.contact,
+.contact:hover {
+  text-decoration: none;
+  font-size: 17px;
+  color: var(--terracotta-tint);
+  background: var(--terracotta);
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+/* Hamburger button: hidden on desktop. */
+.toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(32, 30, 29, 0.2);
+  background: transparent;
+  cursor: pointer;
+}
+.toggle span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+/* Below 1100px the seven links no longer fit on one row, so they move into a dropdown. */
+@media (max-width: 1100px) {
+  .nav {
+    padding: 12px 24px;
+    gap: 12px;
+  }
+  .toggle {
+    display: flex;
+  }
+  .links {
+    display: none;
+  }
+  .menuOpen {
+    background: rgba(245, 234, 216, 0.98);
+  }
+  .links.open {
+    display: flex;
+    flex-direction: column;
+    order: 10;
+    width: 100%;
+    gap: 0;
+    padding: 6px 0 4px;
+    border-top: 1px solid rgba(32, 30, 29, 0.1);
+  }
+  .links.open .link {
+    display: block;
+    padding: 12px 4px;
+  }
+}

@@ -1,0 +1,58 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg);
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo {
+  font-size: 39px;
+  color: var(--terracotta);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.track {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: var(--terracotta);
+  animation: slide 0.9s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+}
+@keyframes slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}

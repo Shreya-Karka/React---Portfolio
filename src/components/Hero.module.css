@@ -1,0 +1,130 @@
+.hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 44px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  color: var(--terracotta-dark);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.name {
+  font-size: clamp(44px, 6.6vw, 72px);
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+
+.role {
+  font-size: clamp(22px, 2.9vw, 31px);
+  color: var(--terracotta-dark);
+  font-weight: 600;
+  min-height: 1.4em;
+  margin: 0 0 20px;
+}
+
+.tagline {
+  font-size: 20.5px;
+  max-width: 560px;
+  opacity: 0.85;
+  margin: 0 0 28px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(32, 30, 29, 0.12);
+}
+
+.statValue {
+  font-size: 32px;
+}
+.terracotta {
+  color: var(--terracotta);
+}
+.olive {
+  color: var(--olive-dark);
+}
+
+.statLabel {
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+.photoWrap {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+}
+
+.halo {
+  position: absolute;
+  inset: -18px;
+  background: var(--panel);
+  opacity: 0.5;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.photo {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 32px 28px 48px;
+  }
+  .hero > * {
+    min-width: 0;
+  }
+  .photo {
+    width: min(340px, 80vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 24px 18px 48px;
+  }
+}

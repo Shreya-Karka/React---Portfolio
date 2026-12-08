@@ -1,0 +1,20 @@
+/* Entrance animation: fade + slide up the first time the element scrolls into view.
+   The delay is passed in as the --reveal-delay custom property. */
+.reveal {
+  opacity: 0;
+  transform: translateY(44px);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* While the entrance is playing, use its slow, staggered transition.
+   Once it has finished (.done) this rule stops applying, so the element's own
+   transition and :hover styles (.liftcard, .chip, ...) take over again. */
+.reveal:not(.done) {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}

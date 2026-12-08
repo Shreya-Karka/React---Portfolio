@@ -2,6 +2,8 @@ import Reveal from "./Reveal.jsx";
 import TechIcon from "./TechIcon.jsx";
 import Carousel from "./Carousel.jsx";
 import { about } from "../data.js";
+import layout from "../styles/section.module.css";
+import styles from "./About.module.css";
 
 const groupPhotos = [
   { src: "/images/collage4.jpg", pos: "50% 10%" },
@@ -13,30 +15,18 @@ const groupPhotos = [
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="about-grid"
-      style={{
-        padding: "90px 44px",
-        maxWidth: 1440,
-        margin: "0 auto",
-        display: "grid",
-        gridTemplateColumns: "1fr 1.4fr",
-        gap: 56,
-        alignItems: "center",
-      }}
-    >
+    <section id="about" className={`${layout.section} ${styles.about}`}>
       <Reveal>
         <Carousel photos={groupPhotos} />
       </Reveal>
-      <div style={{ textAlign: "center" }}>
+      <div className={styles.text}>
         <Reveal>
           <h6 className="section-kicker">About</h6>
         </Reveal>
         <Reveal delay={80}>
-          <h2 style={{ fontSize: 39, marginBottom: 24 }}>A little about me</h2>
+          <h2 className={styles.heading}>A little about me</h2>
         </Reveal>
-        <div style={{ fontSize: 18.5, opacity: 0.88 }}>
+        <div className={styles.body}>
           {about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={160 + i * 100}>
               <p>{p}</p>
@@ -47,8 +37,7 @@ export default function About() {
           <a
             href={about.resumeUrl}
             download
-            className="btn-primary"
-            style={{ marginTop: 8, display: "inline-flex" }}
+            className={`btn-primary ${styles.resume}`}
           >
             <TechIcon name="download" size={15} />
             Download Resume

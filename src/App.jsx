@@ -11,6 +11,7 @@ import Recognitions from "./components/Recognitions.jsx";
 import Certifications from "./components/Certifications.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import styles from "./App.module.css";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -19,7 +20,7 @@ export default function App() {
     <div>
       {loading && <Loader onDone={() => setLoading(false)} />}
       <Nav />
-      <div style={{ paddingTop: 72 }}>
+      <div className={styles.main}>
         <Hero />
         <About />
         <Experience />

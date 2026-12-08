@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import styles from "./Nav.module.css";
+
 const links = [
   ["#about", "About"],
   ["#experience", "Experience"],
@@ -9,24 +12,22 @@ const links = [
 ];
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
+
+  // Close the menu on Escape, and when the window grows back to desktop width.
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onResize = () => window.innerWidth > 1100 && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   return (
-    <nav
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        display: "flex",
-        alignItems: "center",
-        gap: 28,
-        flexWrap: "wrap",
-        padding: "16px 44px",
-        background: "rgba(245,234,216,0.88)",
-        backdropFilter: "blur(8px)",
-        borderBottom: "1px solid rgba(32,30,29,0.1)",
-      }}
-    >
+    <nav className={`${styles.nav}${open ? ` ${styles.menuOpen}` : ""}`}>
       <a
         href="#home"
         onClick={(e) => {
@@ -34,28 +35,21 @@ export default function Nav() {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
         aria-label="Back to top"
-        className="display"
-        style={{
-          textDecoration: "none",
-          fontSize: 20.5,
-          marginRight: "auto",
-          width: 42,
-          height: 42,
-          borderRadius: "50%",
-          background: "var(--terracotta)",
-          color: "var(--terracotta-tint)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "pointer",
-        }}
+        className={`display ${styles.logo}`}
       >
         SK
       </a>
-      <ul style={{ display: "flex", gap: 28, listStyle: "none", margin: 0, padding: 0 }}>
+      <ul
+        id="nav-links"
+        className={`${styles.links}${open ? ` ${styles.open}` : ""}`}
+      >
         {links.map(([href, label]) => (
           <li key={href}>
-            <a href={href} className="navlink">
+            <a
+              href={href}
+              className={styles.link}
+              onClick={() => setOpen(false)}
+            >
               {label}
             </a>
           </li>
@@ -63,17 +57,23 @@ export default function Nav() {
       </ul>
       <a
         href="#contact"
-        style={{
-          textDecoration: "none",
-          fontSize: 17,
-          color: "var(--terracotta-tint)",
-          background: "var(--terracotta)",
-          padding: "8px 18px",
-          borderRadius: 999,
-        }}
+        className={styles.contact}
+        onClick={() => setOpen(false)}
       >
         Contact
       </a>
+      <button
+        type="button"
+        className={styles.toggle}
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="nav-links"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
     </nav>
   );
 }

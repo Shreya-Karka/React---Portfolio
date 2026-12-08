@@ -1,0 +1,69 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 28px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.description {
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  opacity: 0.85;
+  flex-grow: 1;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: var(--accent-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.more {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.moreLink {
+  display: inline-flex;
+}

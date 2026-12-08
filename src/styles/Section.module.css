@@ -1,0 +1,36 @@
+/* Shared page-section wrapper: same width and spacing everywhere, shrinking on small screens. */
+.section {
+  padding: 90px 44px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Contact has more room above than below. */
+.sectionTall {
+  padding: 100px 44px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Tinted rounded background used by Experience and Education. */
+.panel {
+  background: var(--panel);
+  border-radius: 32px;
+}
+
+@media (max-width: 880px) {
+  .section,
+  .sectionTall {
+    padding: 64px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .section,
+  .sectionTall {
+    padding: 48px 18px;
+  }
+  .panel {
+    border-radius: 24px;
+  }
+}
