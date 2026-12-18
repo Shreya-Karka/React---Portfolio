@@ -35,18 +35,26 @@ export const about = {
 
 export const experience = [
   {
-    role: "Software Engineer | AI",
+    role: "Software Engineer | Applied AI",
     company: "SVCL Technologies",
     location: "Dallas, TX · Remote",
     period: "Jul 2025 — Present",
     accent: "terracotta",
     icon: "growth",
-    stack: ["Spring Boot", "Spring Integration", "ActiveMQ", "AWS S3", "Git"],
+    stack: [
+      "Java 17",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Datadog",
+    ],
     bullets: [
-      "Architected a Spring Integration Process Engine coordinating data flow across 12+ microservices with ActiveMQ messaging, decoupling services so failures don't cascade.",
-      "Built a Spring Boot middleware layer with custom Servlet Filters, plus a configurable notification engine for team-defined alerts.",
-      "Owned AWS S3 asset lifecycle and secrets management, and embedded Claude + GitHub Copilot into daily workflow — a 30–40% cut in delivery time.",
-      "Tightened the Git-based CI/CD pipeline, shrinking the gap between commit and live deployment.",
+      "Built REST APIs with Java 17, Spring Boot and JPA for a content management platform, serving thousands of daily requests across microservices.",
+      "Tuned PostgreSQL queries and indexes (APIs 50% faster) and added Redis caching to cut repeat calls.",
+      "Shipped a saved-filter search feature for faster, more personalized search.",
+      "Set up Datadog dashboards and monitors, and resolved production issues through log analysis.",
+      "Deploy through CI/CD with Docker and AWS S3, and use Claude and GitHub Copilot to speed up development (30–40% productivity gain).",
     ],
   },
   {
@@ -86,11 +94,13 @@ export const experience = [
     period: "Sep 2021 — Jul 2023",
     accent: "olive",
     icon: "associate",
-    stack: ["Spring Boot", "Hibernate", "PostgreSQL", "RabbitMQ", "Kafka"],
+    stack: ["Java", "Spring", "React", "Redux", "TypeScript", "Jenkins"],
     bullets: [
-      "Built RESTful APIs on Spring Boot, Hibernate, and JPA powering content-management workflows at thousands of requests/day.",
-      "Rewrote slow PostgreSQL queries and added indexes, cutting API response times in half; fed metadata into Apache Solr for search.",
-      "Decoupled services with RabbitMQ and Kafka streaming, and rebuilt sync around differential updates — boosting responsiveness by 75%.",
+      "Raised API throughput by 40% with asynchronous processing in Spring, and fed document metadata into Apache Solr for search.",
+      "Built a notification service and a GitLab CI/CD pipeline with nightly Jenkins runs, cutting deployment errors by 75%.",
+      "Wrote JUnit tests for core business logic, reducing edge-case failures by 25%.",
+      "Built a React, Redux and TypeScript workflow configuration engine with real-time validation, working against OAuth2/JWT-secured APIs.",
+      "Built an accessible React component library (40+ components) used by 4 teams, cutting feature build time from 16 to 4 hours, and reduced front-end data load and redundant calls by 40%.",
     ],
   },
 ];
@@ -129,7 +139,6 @@ export const techGroups = [
     skills: [
       { name: "React", icon: "react" },
       { name: "Bootstrap", icon: "bootstrap" },
-      { name: "jQuery", icon: "jquery" },
     ],
   },
   {
@@ -163,7 +172,6 @@ export const techGroups = [
     skills: [
       { name: "Kafka", icon: "kafka" },
       { name: "ActiveMQ", icon: "activemq" },
-      { name: "RabbitMQ", icon: "rabbitmq" },
     ],
   },
   {
@@ -190,7 +198,6 @@ export const techGroups = [
       { name: "Gradle", icon: "gradle" },
       { name: "Jenkins", icon: "jenkins" },
       { name: "TeamCity", icon: "teamcity" },
-      { name: "Ansible", icon: "ansible" },
     ],
   },
   {
@@ -201,8 +208,6 @@ export const techGroups = [
       { name: "OAuth", icon: "oauth" },
       { name: "JWT", icon: "jwt" },
       { name: "Vault", icon: "vault" },
-      { name: "Blackduck", icon: "blackduck" },
-      { name: "Fortify", icon: "fortify" },
     ],
   },
   {
@@ -213,8 +218,8 @@ export const techGroups = [
       { name: "LLMs", icon: "llms" },
       { name: "RAG", icon: "rag" },
       { name: "LangChain", icon: "langchain" },
-      { name: "LangGraph", icon: "langgraph" },
       { name: "Prompt Engineering", icon: "promptengineering" },
+      { name: "Claude", icon: "llms" },
       { name: "GitHub Copilot", icon: "githubcopilot" },
     ],
   },
