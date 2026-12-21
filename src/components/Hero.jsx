@@ -62,7 +62,7 @@ export default function Hero() {
         <div className={styles.halo} />
         <img
           className={styles.photo}
-          src="/images/hero.jpg"
+          src="/images/hero.png"
           alt="Shreya Karka"
         />
       </div>
